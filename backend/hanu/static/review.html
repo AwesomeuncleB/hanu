@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --ivory:#f6f2e9; --paper:#fbf9f4; --ink:#10261f; --forest:#0d2f25; --muted:#5d6b64;
-  --line:#e2dccd; --brass:#b4873a; --warn:#8a5a12; --warn-bg:#f6ead0; --bad:#8c2f24; --bad-bg:#f5dfda;
+  --ivory:#f8f5ef; --paper:#fdfcf9; --ink:#0f2a2b; --forest:#0b5f63; --muted:#566968;
+  --line:#e5e0d5; --brass:#d9594a; --warn:#8a5a12; --warn-bg:#f6ead0; --bad:#8c2f24; --bad-bg:#f5dfda;
   --ok:#1f6b4a; --ok-bg:#dcebe1; --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
 }
 * { box-sizing:border-box; }
@@ -20,7 +20,7 @@ h1,h2,h3 { font-family:var(--serif); font-weight:500; letter-spacing:-.01em; mar
 button,input,select,textarea { font:inherit; color:inherit; }
 .top { display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; padding:14px 24px; border-bottom:1px solid var(--line); background:var(--paper); }
 .brand { font-family:var(--serif); font-size:1.45rem; font-weight:600; }
-.brand span { color:var(--brass); }
+.brand { display:inline-flex; } .brand img { display:block; height:26px; width:auto; }
 .top h1 { font-size:1.05rem; font-family:var(--sans); font-weight:500; color:var(--muted); }
 .chips { margin-left:auto; display:flex; flex-wrap:wrap; gap:8px; }
 .chip { font-size:.76rem; padding:4px 10px; border-radius:999px; border:1px solid var(--line); background:var(--ivory); color:var(--muted); }
@@ -90,7 +90,7 @@ td.num { text-align:right; font-variant-numeric:tabular-nums; }
 </head>
 <body>
 <header class="top">
-  <span class="brand">hanu<span>.</span></span>
+  <a class="brand" href="/"><img src="/logo.png" alt="Hanu" width="120" height="25"></a>
   <h1>Bill review queue</h1>
   <div class="chips" id="chips"></div>
   <button class="btn ghost" id="signout" hidden>Sign out</button>

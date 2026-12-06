@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal, Optional
 
-from fastapi import Depends, FastAPI, File, Form, Header, UploadFile
+from fastapi import Depends, FastAPI, File, Form, Header, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel, Field
 
@@ -80,6 +80,14 @@ def landing_styles():
 @app.get("/favicon.ico")
 def favicon():
     return FileResponse(STATIC / "favicon.svg", media_type="image/svg+xml",
+                        headers={"Cache-Control": "public, max-age=86400"})
+
+
+@app.get("/logo.png")
+@app.get("/logo-light.png")
+@app.get("/mark.png")
+def logo(request: Request):
+    return FileResponse(STATIC / request.url.path.lstrip("/"), media_type="image/png",
                         headers={"Cache-Control": "public, max-age=86400"})
 
 
